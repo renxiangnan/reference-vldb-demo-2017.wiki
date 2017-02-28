@@ -213,7 +213,7 @@ An example of a waves event (the event here describes the sensor readings of chl
         ?pm qudt:numericValue ?pressure.
         ?s type Sensor2.
        }]
-}
+    }
 
 
 
