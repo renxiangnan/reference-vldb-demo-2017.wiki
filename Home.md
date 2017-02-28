@@ -44,7 +44,7 @@ To support real-time RDF stream processing, we propose a set of lexical rules to
 
 ##Test Data and Queries
 
-We list 6 queries which are involved in our evaluation. The data we used is the real world data from SUEZ (International ...). **Due to copyright reasons, we can only provide a small fragment to demonstrate how the data looks like.** 
+We list 6 queries which are involved in our evaluation. The data we used is the real world data from SUEZ (International Company in Water Treatment). **Due to the proprietary nature of the data, we can not distribute the datasets and will run our demonstration on one of its subset.** 
 
 A sample of ontology:
 
