@@ -196,6 +196,7 @@ An example of a waves event (the event here describes the sensor readings of chl
 
 
 ##Evaluation Results
+We deploy Strider on Amazon EC2 to support the evaluation. We create a small cluster of EMR which contains 1 driver node, 4 worker nodes, 1 kafka broker node, and 1 zookeeper node. 
 
 
 ##Graphical Interface
