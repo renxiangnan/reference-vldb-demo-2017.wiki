@@ -12,7 +12,7 @@ To support real-time RDF stream processing, we propose a set of lexical rules to
         QUERYID [QUERY_1]
         SPARQL [
         select ?s ?o1
-        {
+        where {
         ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o ;
            <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> ?o1 .
         }]
@@ -21,7 +21,7 @@ To support real-time RDF stream processing, we propose a set of lexical rules to
         QUERYID [QUERY_2]
         SPARQL [
         select ?s ?o1 ?o2 ?o3 ?o4 ?o5
-        {
+        where {
          {
           ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o ;
              <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> ?o1 ; 
