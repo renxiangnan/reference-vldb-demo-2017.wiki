@@ -1,7 +1,7 @@
 ##Introduction
-This wiki page depicts some details about the evaluation of Strider. Strider is a part of French national environmental project [WAVES FUI #17](http://www.waves-rsp.org).
+This wiki page depicts some details about the evaluation of Strider. Strider is a part of French national environmental project [WAVES FUI #17](http://www.waves-rsp.org). Strider is an adaptive distributed RDF stream processing engine based on Spark Streaming and Kafka, it provides a much higher throughput than the state of the art RDF Stream Processing (RSP) engines. 
 
-Strider is an adaptive distributed RDF stream processing engine based on Spark Streaming and Kafka. To support real-time RDF stream processing, we propose a set of lexical rules to extend traditional SPARQL query. User can either run the query programmatically or by following the predefined grammars. **E.g.,**
+To support real-time RDF stream processing, we propose a set of lexical rules to extend traditional SPARQL query. User can either run the query programmatically or by following the predefined grammars. **E.g.,**
 
     STREAMING {
     WINDOW [10000 MILLISECONDS]
