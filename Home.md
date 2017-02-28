@@ -72,7 +72,7 @@ An example of a waves event (the event here describes the sensor readings of chl
         QUERYID [QUERY_1]
         SPARQL [
         select ?s ?o1
-        {
+        where {
         ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o ;
            <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> ?o1 .
         }]
@@ -89,7 +89,7 @@ An example of a waves event (the event here describes the sensor readings of chl
         QUERYID [QUERY_2]
         SPARQL [
         select ?s ?o1 ?o2 ?o3 ?o4 ?o5
-        {
+        where {
          {
           ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o ;
              <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> ?o1 ; 
@@ -115,7 +115,7 @@ An example of a waves event (the event here describes the sensor readings of chl
         QUERYID [QUERY_3]
         SPARQL [
         select ?s ?o1 ?o2 ?o3 ?o4 ?o5 ?o6
-        {
+        where {
         ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o ;
            <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> ?o1 ;
            <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o2 .
@@ -138,7 +138,7 @@ An example of a waves event (the event here describes the sensor readings of chl
         QUERYID [QUERY_4]
         SPARQL [
         select ?s ?o1 ?o2 ?o3
-        {
+        where {
         ?s <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o1 ;
            <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o2 ;
            <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o3 .
@@ -157,7 +157,7 @@ An example of a waves event (the event here describes the sensor readings of chl
         SPARQL [
         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         select ?s ?o1 ?o2 ?o3
-        {
+        where {
         ?s <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o1 ;
            <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o2 ;
            <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o3 .
@@ -181,7 +181,7 @@ An example of a waves event (the event here describes the sensor readings of chl
         SPARQL [
         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         select ?o11 ?o21 ?o31
-        { 
+        where { 
         ?s <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o1 ;
            <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o2 ;
            <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o3 .
@@ -209,7 +209,8 @@ An example of a waves event (the event here describes the sensor readings of chl
         select    ?x ?pressure
         where 
         {
-        ?x ssn:isProducedBy ?s; ssn:hasValue ?pm.
+        ?x ssn:isProducedBy ?s; 
+           ssn:hasValue ?pm.
         ?pm qudt:numericValue ?pressure.
         ?s type Sensor2.
        }]
