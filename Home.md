@@ -1,0 +1,182 @@
+This wiki page depicts some details about the evaluation of Strider. Strider is an adaptive distributed RDF stream processing engine based on Spark Streaming and Kafka. To support real-time RDF stream processing, we propose a set of lexical rules to extend traditional SPARQL query. User can either run the query programmatically or by following the predefined grammars. **E.g.,**
+
+    STREAMING {
+    WINDOW [10000 MILLISECONDS]
+    SLIDE [2 SECONDS]
+    BATCH [1 SECONDS]
+    }
+    REGISTER {
+        QUERYID [QUERY_1]
+        SPARQL [
+        select ?s ?o1
+        {
+        ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o ;
+           <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> ?o1 .
+        }]
+    }
+    REGISTER {
+        QUERYID [QUERY_2]
+        SPARQL [
+        select ?s ?o1 ?o2 ?o3 ?o4 ?o5
+        {
+         {
+          ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o ;
+             <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> ?o1 ; 
+             <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o2 .
+          }
+         union
+         {
+          ?o2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o3 ;
+              <http://purl.oclc.org/NET/ssnx/ssn/startTime> ?o4 ;
+              <http://data.nasa.gov/qudt/owl/qudt/numericValue> ?o5 .
+          }
+         }]
+    }
+ 
+- **"STREAMING"** clause initializes the configuration of stream context, i.e. the Spark Streaming Context. "WINDOW", "SLIDE", "BATCH" specify the parameters of the windowing operator. 
+
+
+- **"REGISTRY"** clause dictates the SPARQL query need to be processed. Each continuous SPARQL query is assigned to a unique query ID. Strider allows users to registry multi queries at once, the engine will registry all the input queries in a thread pool. Then query execution performs asynchronously under a single Spark application (i.e. a single Spark context).
+  
+We list 6 queries which are involved in our evaluation. The data we used is the real world data from SUEZ Ondeo (French National Environmental Cooperation). **Due to the copyright reasons, we can only offer a small fragment to demonstrate how the data looks like.** An example of a complete event (the event here describes the sensor readings of chlorine observation):
+
+    <http://ontology.waves.org/Observation_1352> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type><http://purl.oclc.org/NET/ssnx/ssn/ObservationValue> .
+    <http://ontology.waves.org/Observation_1352> <http://purl.oclc.org/NET/ssnx/ssn/startTime> "2014-01-01T00:00:00.000+01:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+    <http://ontology.waves.org/Observation_1352> <http://data.nasa.gov/qudt/owl/qudt/unit> <http://www.units.org/2016/unit#lh> .
+    <http://ontology.waves.org/Observation_1352> <http://data.nasa.gov/qudt/owl/qudt/numericValue> "0.15"^^<http://www.w3.org/2001/XMLSchema#double> .
+    <http://localhost:80/waves/stream/1i/39> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.oclc.org/NET/ssnx/ssn/SensorOutput> .
+    <http://localhost:80/waves/stream/1i/39> <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> <http://www.zone-waves.fr/2016/sensor#CPT_RESEAU_AVE_BURAGO_DI_MALGORA> .
+    <http://localhost:80/waves/stream/1i/39> <http://purl.oclc.org/NET/ssnx/ssn/hasValue> <http://ontology.waves.org/Observation_1352> .
+
+**Q1**
+
+    STREAMING {
+    WINDOW [20 SECONDS]
+    SLIDE [20 SECONDS]
+    BATCH [5 SECONDS]
+    }
+    REGISTER {
+        QUERYID [QUERY_1]
+        SPARQL [
+        select ?s ?o1
+        {
+        ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o ;
+           <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> ?o1 .
+        }]
+    }
+
+**Q2**
+
+    STREAMING {
+    WINDOW [20 SECONDS]
+    SLIDE [20 SECONDS]
+    BATCH [5 SECONDS]
+    }
+    REGISTER {
+        QUERYID [QUERY_2]
+        SPARQL [
+        select ?s ?o1 ?o2 ?o3 ?o4 ?o5
+        {
+         {
+          ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o ;
+             <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> ?o1 ; 
+             <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o2 .
+          }
+         union
+         {
+          ?o2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o3 ;
+              <http://purl.oclc.org/NET/ssnx/ssn/startTime> ?o4 ;
+              <http://data.nasa.gov/qudt/owl/qudt/numericValue> ?o5 .
+          }
+         }]
+    }
+
+**Q3**
+
+    STREAMING {
+    WINDOW [20 SECONDS]
+    SLIDE [20 SECONDS]
+    BATCH [5 SECONDS]
+    }
+    REGISTER {
+        QUERYID [QUERY_3]
+        SPARQL [
+        select ?s ?o1 ?o2 ?o3 ?o4 ?o5 ?o6
+        {
+        ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o ;
+           <http://purl.oclc.org/NET/ssnx/ssn/isProducedBy> ?o1 ;
+           <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o2 .
+        ?o2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o3 ;
+            <http://purl.oclc.org/NET/ssnx/ssn/startTime> ?o4 ;
+            <http://data.nasa.gov/qudt/owl/qudt/unit> ?o5 ;
+            <http://data.nasa.gov/qudt/owl/qudt/numericValue> ?o6 .
+        }]
+    }
+
+
+**Q4**
+
+    STREAMING {
+    WINDOW [20 SECONDS]
+    SLIDE [20 SECONDS]
+    BATCH [5 SECONDS]
+    }
+    REGISTER {
+        QUERYID [QUERY_4]
+        SPARQL [
+        select ?s ?o1 ?o2 ?o3
+        {
+        ?s <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o1 ;
+           <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o2 ;
+           <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o3 .
+        }]
+    }
+
+**Q5**
+
+    STREAMING {
+    WINDOW [20 SECONDS]
+    SLIDE [20 SECONDS]
+    BATCH [5 SECONDS]
+    }
+    REGISTER {
+        QUERYID [QUERY_5]
+        SPARQL [
+        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        select ?s ?o1 ?o2 ?o3
+        {
+        ?s <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o1 ;
+           <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o2 ;
+           <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o3 .
+        ?o1 rdf:type <http://www.cuahsi.org/waterML/flow> .
+        ?o2 rdf:type <http://www.cuahsi.org/waterML/temperature> .
+        ?o3 rdf:type <http://www.cuahsi.org/waterML/chlorine> .
+        }]
+    }
+
+
+
+**Q6**
+
+    STREAMING {
+    WINDOW [20 SECONDS]
+    SLIDE [20 SECONDS]
+    BATCH [5 SECONDS]
+    }
+    REGISTER {
+        QUERYID [QUERY_6]
+        SPARQL [
+        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        select ?o11 ?o21 ?o31
+        { 
+        ?s <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o1 ;
+           <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o2 ;
+           <http://purl.oclc.org/NET/ssnx/ssn/hasValue> ?o3 .
+        ?o1 rdf:type <http://www.cuahsi.org/waterML/flow> ;
+            <http://data.nasa.gov/qudt/owl/qudt/numericValue> ?o11 .
+        ?o2 rdf:type <http://www.cuahsi.org/waterML/temperature> ;
+            <http://data.nasa.gov/qudt/owl/qudt/numericValue> ?o21 .
+        ?o3 rdf:type <http://www.cuahsi.org/waterML/chlorine> ;
+            <http://data.nasa.gov/qudt/owl/qudt/numericValue> ?o31 .
+        }]
+    }
