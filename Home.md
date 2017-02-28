@@ -180,3 +180,7 @@ We list 6 queries which are involved in our evaluation. The data we used is the 
             <http://data.nasa.gov/qudt/owl/qudt/numericValue> ?o31 .
         }]
     }
+
+
+![](https://github.com/renxiangnan/reference-vldb-demo-2017/blob/master/images/Fig1.png)
+![](https://github.com/renxiangnan/reference-vldb-demo-2017/blob/master/images/Fig2.png)
