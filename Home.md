@@ -52,6 +52,7 @@ We list 6 queries which are involved in our evaluation. The data we used is the 
 
 + An example of a waves event (the event here describes the sensor readings of chlorine observation):
 
+
     <http://ontology.waves.org/Observation_1352> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type><http://purl.oclc.org/NET/ssnx/ssn/ObservationValue> .
     <http://ontology.waves.org/Observation_1352> <http://purl.oclc.org/NET/ssnx/ssn/startTime> "2014-01-01T00:00:00.000+01:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
     <http://ontology.waves.org/Observation_1352> <http://data.nasa.gov/qudt/owl/qudt/unit> <http://www.units.org/2016/unit#lh> .
