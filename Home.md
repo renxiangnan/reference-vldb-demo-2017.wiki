@@ -43,6 +43,7 @@ Strider is an adaptive distributed RDF stream processing engine based on Spark S
   
 
 **Test Data and Queries**
+
 We list 6 queries which are involved in our evaluation. The data we used is the real world data from SUEZ Ondeo (French National Environmental Cooperation). **Due to the copyright reasons, we can only provide a small fragment to demonstrate how the data looks like.** A sample of ontology and an example of a waves event (the event here describes the sensor readings of chlorine observation):
 
 ![](https://github.com/renxiangnan/reference-vldb-demo-2017/blob/master/images/onto-waves.png)
