@@ -182,7 +182,7 @@ We list 6 queries which are involved in our evaluation. The data we used is the 
     }
 
 
-**User interface**
+Strider gives an user-fridenly graphical interface to simplify the utilization and deployment. 
 
 ![](https://github.com/renxiangnan/reference-vldb-demo-2017/blob/master/images/Fig1.png)
 ![](https://github.com/renxiangnan/reference-vldb-demo-2017/blob/master/images/Fig2.png)
