@@ -42,7 +42,8 @@ Strider is an adaptive distributed RDF stream processing engine based on Spark S
 + **"REGISTRY"** clause dictates the SPARQL query need to be processed. Each continuous SPARQL query is assigned to a unique query ID. Strider allows users to registry multi queries at once, the engine will registry all the input queries in a thread pool. Then query execution performs asynchronously under a single Spark application (i.e. a single Spark context).
   
 
-* We list 6 queries which are involved in our evaluation. The data we used is the real world data from SUEZ Ondeo (French National Environmental Cooperation). **Due to the copyright reasons, we can only provide a small fragment to demonstrate how the data looks like.** A sample of ontology and an example of a waves event (the event here describes the sensor readings of chlorine observation):
+**Test Data and Queries**
+We list 6 queries which are involved in our evaluation. The data we used is the real world data from SUEZ Ondeo (French National Environmental Cooperation). **Due to the copyright reasons, we can only provide a small fragment to demonstrate how the data looks like.** A sample of ontology and an example of a waves event (the event here describes the sensor readings of chlorine observation):
 
 ![](https://github.com/renxiangnan/reference-vldb-demo-2017/blob/master/images/onto-waves.png)
 
@@ -189,10 +190,11 @@ Strider is an adaptive distributed RDF stream processing engine based on Spark S
     }
 
 
-- Evaluation results
+- **Evaluation Results**
 
 
-- Strider gives an user-fridenly graphical interface to simplify the utilization and deployment. 
+- **Graphical Interface**
+Strider gives an user-fridenly graphical interface to simplify the utilization and deployment. 
 
 ![](https://github.com/renxiangnan/reference-vldb-demo-2017/blob/master/images/Fig1.png)
 ![](https://github.com/renxiangnan/reference-vldb-demo-2017/blob/master/images/Fig2.png)
