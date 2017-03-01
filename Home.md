@@ -219,7 +219,7 @@ An example of a waves event (the event here describes the sensor readings of chl
 
 
 ##Evaluation Results
-We deploy Strider on Amazon EC2 to support the evaluation. We configure a small cluster of EMR which contains 1 driver node (instance of c4.xlarge, 4 cores, Xmx = 4.5g), 4 worker nodes (instance of c4.xlarge, 4 cores, Xmx = 4.5g), 1 Kafka broker node (instance of m4.xlarge, 4 cores, 16g memory), and 1 Zookeeper node (instance of t2.xlarge, 4 cores, 8g memory). Practically the Kafka and Zookeeper nodes do not concern any computation for query processing, they just provide basic data feeding.  
+We deploy Strider on Amazon EC2 to support the evaluation. We configure a small cluster of EMR which contains 1 driver node (instance of c4.xlarge, 4 cores, Xmx = 4.5g), 3 worker nodes (instance of c4.xlarge, 4 cores, Xmx = 4.5g), 1 Kafka broker node (instance of m4.xlarge, 4 cores, 16g memory), and 1 Zookeeper node (instance of t2.xlarge, 4 cores, 8g memory). Practically the Kafka and Zookeeper nodes do not concern any computation for query processing, they just provide basic data feeding.  
 
 <img src="https://github.com/renxiangnan/reference-vldb-demo-2017/blob/master/images/q5.png">
 
