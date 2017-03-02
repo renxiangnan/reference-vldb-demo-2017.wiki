@@ -69,7 +69,7 @@ An example of a waves event (the event here describes the sensor readings of chl
     BATCH [5 SECONDS]
     }
     REGISTER {
-        QUERYID [QUERY_1]
+        QUERYID [Q1]
         SPARQL [
         select ?s ?o1
         where {
@@ -86,7 +86,7 @@ An example of a waves event (the event here describes the sensor readings of chl
     BATCH [5 SECONDS]
     }
     REGISTER {
-        QUERYID [QUERY_2]
+        QUERYID [Q2]
         SPARQL [
         select ?s ?o1 ?o2 ?o3 ?o4 ?o5
         where {
@@ -112,7 +112,7 @@ An example of a waves event (the event here describes the sensor readings of chl
     BATCH [5 SECONDS]
     }
     REGISTER {
-        QUERYID [QUERY_3]
+        QUERYID [Q3]
         SPARQL [
         select ?s ?o1 ?o2 ?o3 ?o4 ?o5 ?o6
         where {
@@ -135,7 +135,7 @@ An example of a waves event (the event here describes the sensor readings of chl
     BATCH [5 SECONDS]
     }
     REGISTER {
-        QUERYID [QUERY_4]
+        QUERYID [Q4]
         SPARQL [
         select ?s ?o1 ?o2 ?o3
         where {
@@ -153,7 +153,7 @@ An example of a waves event (the event here describes the sensor readings of chl
     BATCH [5 SECONDS]
     }
     REGISTER {
-        QUERYID [QUERY_5]
+        QUERYID [Q5]
         SPARQL [
         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         select ?s ?o1 ?o2 ?o3
@@ -177,7 +177,7 @@ An example of a waves event (the event here describes the sensor readings of chl
     BATCH [5 SECONDS]
     }
     REGISTER {
-        QUERYID [QUERY_6]
+        QUERYID [Q6]
         SPARQL [
         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         select ?o11 ?o21 ?o31
@@ -204,7 +204,7 @@ An example of a waves event (the event here describes the sensor readings of chl
     BATCH [1 SECONDS]
     }
     REGISTER {
-        QUERYID [QUERY_7]
+        QUERYID [Q7]
         SPARQL [
         select    ?x ?pressure
         where 
